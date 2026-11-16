@@ -1,2 +1,2 @@
-# IDAF_PRWR_Gotthard
+# IDAF_PrWR_Gotthard
 IDAF Projekt für PrWR
