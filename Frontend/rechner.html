@@ -3,19 +3,69 @@
 <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Gotthardbahn 1882</title>
+        <title>Rechner - Gotthardbahn 1882</title>
 </head>
 <body>
 <header>
         <nav>
                 <h4>Gotthardbahn 1882</h4>
                 <a href="index.html" class="menu">Start</a>
-                <a href ="chronologie.html"class="menu">Chronologie</a>
+                <a href="chronologie.html" class="menu">Chronologie</a>
                 <a href="bau.html" class="menu">Der Bau</a>
                 <a href="perspektiven.html" class="menu">Perspektiven</a>
                 <a class="inside_menu">Rechner</a>
                 <a href="quellen.html" class="menu">Quellen</a>
         </nav>
 </header>
+<main>
+        <nav>
+                <a href="index.html">Start</a> &rsaquo; Rechner
+        </nav>
+        <h1>Rechner</h1>
+        <p>Interaktive Berechnungen rund um den Gotthardtunnel – von Inflation bis CO2.</p>
+        <section>
+                <h2>Inflationsrechner</h2>
+                <p>Wie viel wären die Baukosten von 1882 heute wert?</p>
+                <div>
+                        <label for="inflations-betrag">Betrag in CHF (1882)</label>
+                        <input type="number" id="inflations-betrag" name="inflations-betrag" placeholder="z.B. 227000000" min="0">
+                </div>
+                <div>
+                        <label for="inflations-jahr">Referenzjahr</label>
+                        <select id="inflations-jahr" name="inflations-jahr">
+                                <option value="1882">1882 (Tunneleröffnung)</option>
+                                <option value="2016">2016 (Basistunnel)</option>
+                        </select>
+                </div>
+                <button type="button" id="inflations-btn">Berechnen</button>
+                <output id="inflations-result" hidden></output>
+        </section>
+        <section>
+                <h2>Zeitersparnis-Rechner</h2>
+                <p>Wie viel Zeit spart der Basistunnel 2016 gegenüber dem Tunnel von 1882?</p>
+                <div>
+                        <label for="fahrten-pro-jahr">Fahrten pro Jahr</label>
+                        <input type="number" id="fahrten-pro-jahr" name="fahrten-pro-jahr" placeholder="z.B. 10" min="1">
+                </div>
+                <button type="button" id="zeit-btn">Berechnen</button>
+                <output id="zeit-result" hidden></output>
+        </section>
+        <section>
+                <h2>CO2-Rechner</h2>
+                <p>Wie viel CO2 spart ein Zug gegenüber einem LKW auf der Gotthardstrecke?</p>
+                <div>
+                        <label for="tonnen">Frachtmenge in Tonnen</label>
+                        <input type="number" id="tonnen" name="tonnen" placeholder="z.B. 500" min="1">
+                </div>
+                <button type="button" id="co2-btn">Berechnen</button>
+                <output id="co2-result" hidden></output>
+        </section>
+</main>
+<footer>
+        <p>Gotthardbahn 1882</p>
+        <p>Schulprojekt PrWR・Matthieu, Rafael, Ryan</p>
+        <a href="quellen.html">Quellen & Bildnachweis</a>
+        <a href="impressum.html">Impressum</a>
+</footer>
 </body>
 </html>
