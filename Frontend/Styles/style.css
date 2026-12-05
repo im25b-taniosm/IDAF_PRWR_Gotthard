@@ -36,3 +36,85 @@ main img {
     max-width: 100%;
     height: auto;
 }
+
+/*Kopfbereich und Navigation*/
+header {
+    border-bottom: 1px solid var(--gruen);
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+}
+
+header nav h4 {
+    margin: 0 auto 0 0;
+    font-size: 20px;
+}
+
+.menu,
+.inside_menu {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    padding-bottom: 4px;
+}
+
+.menu:hover {
+    color: var(--primary);
+}
+
+.inside_menu {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+}
+
+/*Hauptbereich*/
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+main > nav {
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+main > nav a {
+    text-decoration: none;
+}
+
+/*Startseite: Titelbild und Einleitung*/
+main > div img {
+    display: block;
+    width: 100%;
+    border-radius: 4px;
+}
+
+main > div + section p {
+    font-size: 18px;
+    max-width: 700px;
+}
+
+main > div + section a {
+    display: inline-block;
+    margin: 8px 12px 0 0;
+    padding: 12px 20px;
+    border: 2px solid var(--primary);
+    border-radius: 4px;
+    background-color: var(--primary);
+    color: var(--weiss);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+main > div + section a + a {
+    background-color: var(--weiss);
+    color: var(--primary);
+}
