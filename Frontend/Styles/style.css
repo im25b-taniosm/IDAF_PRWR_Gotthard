@@ -1,0 +1,38 @@
+:root {
+    --text: #051923;
+    --primary: #006494;
+    --weiss: #ffffff;
+    --beschriftung: #A0B2A6;
+    --gruen: #8DAA91;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    color: var(--text);
+    background-color: var(--weiss);
+    line-height: 1.5;
+}
+
+h1 {
+    font-size: 40px;
+    margin: 0 0 16px;
+}
+
+h2 {
+    font-size: 28px;
+    margin: 40px 0 16px;
+}
+
+main a {
+    color: var(--primary);
+}
+
+main img {
+    max-width: 100%;
+    height: auto;
+}
