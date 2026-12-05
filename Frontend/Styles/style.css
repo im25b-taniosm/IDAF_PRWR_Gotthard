@@ -222,3 +222,106 @@ section > div > a:hover {
 .inside_timeline h2 {
     color: var(--primary);
 }
+
+/* ===== Textseiten ===== */
+.info_section {
+    max-width: 800px;
+}
+
+figure {
+    margin: 24px 0;
+}
+
+figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    font-style: italic;
+}
+
+dl {
+    max-width: 400px;
+    padding: 20px;
+    border: 1px solid var(--gruen);
+    border-radius: 4px;
+}
+
+dt {
+    font-weight: 700;
+}
+
+dd {
+    margin: 0 0 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--gruen);
+    text-align: left;
+}
+
+th {
+    background-color: var(--primary);
+    color: var(--weiss);
+}
+
+/* ===== Rechner ===== */
+label {
+    flex-basis: 100%;
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 1px solid var(--gruen);
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 16px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--primary);
+    color: var(--weiss);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+output {
+    display: block;
+    margin-top: 16px;
+    padding: 16px;
+    border-left: 4px solid var(--primary);
+}
+
+output[hidden] {
+    display: none;
+}
+
+/* ===== Fussbereich ===== */
+footer {
+    margin-top: 48px;
+    padding: 32px 24px;
+    background-color: var(--text);
+    color: var(--weiss);
+}
+
+footer p {
+    margin: 0 0 8px;
+}
+
+footer a {
+    margin-right: 16px;
+    color: var(--weiss);
+}
