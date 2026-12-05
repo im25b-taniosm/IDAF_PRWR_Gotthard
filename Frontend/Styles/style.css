@@ -118,3 +118,107 @@ main > div + section a + a {
     background-color: var(--weiss);
     color: var(--primary);
 }
+
+/* ===== Startseite: Titelbild und Einleitung ===== */
+main > div img {
+    display: block;
+    width: 100%;
+    border-radius: 4px;
+}
+
+main > div + section p {
+    font-size: 18px;
+    max-width: 700px;
+}
+
+main > div + section a {
+    display: inline-block;
+    margin: 8px 12px 0 0;
+    padding: 12px 20px;
+    border: 2px solid var(--primary);
+    border-radius: 4px;
+    background-color: var(--primary);
+    color: var(--weiss);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+main > div + section a + a {
+    background-color: var(--weiss);
+    color: var(--primary);
+}
+
+/* ===== Kacheln: Eckdaten, Kapitel, Zeitstrahl ===== */
+section > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+section > div > div,
+section > div > a {
+    flex: 1 1 180px;
+    padding: 20px;
+    border: 1px solid var(--gruen);
+    border-radius: 4px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+section > div > a:hover {
+    border-color: var(--primary);
+}
+
+.data_title {
+    margin: 0;
+    font-size: 14px;
+}
+
+.data_info {
+    margin: 4px 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.source {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid var(--primary);
+    border-radius: 3px;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.chapter_title {
+    margin: 12px 0 4px;
+    font-size: 18px;
+    color: var(--primary);
+}
+
+.chapter_info {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* ===== Zeitstrahl ===== */
+.timeline,
+.inside_timeline {
+    flex: 1 1 100px;
+    text-align: center;
+    cursor: pointer;
+    border-top: 4px solid var(--gruen);
+}
+
+.timeline h2,
+.inside_timeline h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.inside_timeline {
+    border-top-color: var(--primary);
+}
+
+.inside_timeline h2 {
+    color: var(--primary);
+}
