@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap');
 :root {
     --text: #051923;
     --primary: #006494;
@@ -109,6 +110,11 @@ footer a {
     color: var(--weiss);
 }
 
+h1,
+h2,
+h3 {
+    font-family: 'Source Serif 4', Georgia, serif;
+}
 
 /*Handy (schmaler als 700px)*/
 @media (max-width: 700px) {

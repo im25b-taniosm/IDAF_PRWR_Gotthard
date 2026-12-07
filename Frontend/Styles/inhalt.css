@@ -168,9 +168,6 @@ td:first-child {
     font-weight: 600;
 }
 
-
-
-
 /*Handy (schmaler als 700px)*/
 @media (max-width: 700px) {
     section > div > div,
