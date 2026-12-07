@@ -1,0 +1,126 @@
+:root {
+    --text: #051923;
+    --primary: #006494;
+    --weiss: #ffffff;
+    --beschriftung: #A0B2A6;
+    --gruen: #8DAA91;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    color: var(--text);
+    background-color: var(--weiss);
+    line-height: 1.5;
+}
+
+h1 {
+    font-size: 40px;
+    margin: 0 0 16px;
+}
+
+h2 {
+    font-size: 28px;
+    margin: 40px 0 16px;
+}
+
+main a {
+    color: var(--primary);
+}
+
+main img {
+    max-width: 100%;
+    height: auto;
+}
+
+/*Kopfbereich und Navigation*/
+header {
+    border-bottom: 1px solid var(--gruen);
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+}
+
+header nav h4 {
+    margin: 0 auto 0 0;
+    font-size: 20px;
+}
+
+.menu,
+.inside_menu {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    padding-bottom: 4px;
+}
+
+.menu:hover {
+    color: var(--primary);
+}
+
+.inside_menu {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+}
+
+/*Hauptbereich*/
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+main > nav {
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+main > nav a {
+    text-decoration: none;
+}
+
+/* ===== Fussbereich ===== */
+footer {
+    margin-top: 48px;
+    padding: 32px 24px;
+    background-color: var(--text);
+    color: var(--weiss);
+}
+
+footer p {
+    margin: 0 0 8px;
+}
+
+footer a {
+    margin-right: 16px;
+    color: var(--weiss);
+}
+
+
+/*Handy (schmaler als 700px)*/
+@media (max-width: 700px) {
+    header nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    header nav h4 {
+        margin: 0;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}
