@@ -132,14 +132,17 @@ dd {
     margin: 0 0 12px;
 }
 
+/* ===== Tabelle ===== */
 table {
     width: 100%;
+    margin: 16px 0 32px;
     border-collapse: collapse;
+    border: 1px solid var(--gruen);
 }
 
 th,
 td {
-    padding: 12px;
+    padding: 14px 16px;
     border-bottom: 1px solid var(--gruen);
     text-align: left;
 }
@@ -147,7 +150,26 @@ td {
 th {
     background-color: var(--primary);
     color: var(--weiss);
+    font-weight: 600;
 }
+
+/* jede zweite Zeile leicht eingefärbt (Zebra-Streifen) */
+tbody tr:nth-child(even) {
+    background-color: var(--hell);
+}
+
+/* Zeile hervorheben, wenn die Maus darüber ist */
+tbody tr:hover {
+    background-color: var(--hover);
+}
+
+/* erste Spalte (Länge, Bauzeit, ...) fett */
+td:first-child {
+    font-weight: 600;
+}
+
+
+
 
 /*Handy (schmaler als 700px)*/
 @media (max-width: 700px) {
