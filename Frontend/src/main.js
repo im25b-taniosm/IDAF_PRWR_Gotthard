@@ -1,16 +1,13 @@
-// import { WebSocketConnection }  from './Api/api.js';
-// const body = document.querySelector('body');
-// const p = document.createElement('p');
-// WebSocketConnection.construct('http://127.0.0.1:8000/MongoDB').then((ws)=>{
-// ws.fetch_db_data([{
-//     'func_name':'find',
-//     'collection_name':'PrWR_Geschichtsdaten',
-//     'params':{'filter':{'custom_id':'1'}}
-// },{
-//     'func_name':'to_list',
-//     'params':{}
-// }]).then((result)=> {
-//     p.textContent = `Content: ${WebSocketConnection.parse_json_response(result)}`
-//     body.append(p)
-// })}
-// );
+import { HistorischeDatenHolen } from "./Api/ApiElement";
+import { WebSocketConnection } from "./Api/api";
+async function set_up(){
+    const ws = await WebSocketConnection.construct('http://127.0.0.1:8000/MongoDB')
+    document.getElementsByTagName('HistorischeDaten').array.forEach(async element => {
+        const tab = element.getAttribute("tab");
+        const section = element.getAttribute("section");
+        const ids = element.getAttribute("ids");
+        const data = await HistorischeDatenHolen(ws,tab,section,ids);
+        element.replaceWith(document.createTextNode(data));
+    });
+}
+set_up()
