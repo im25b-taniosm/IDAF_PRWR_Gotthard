@@ -32,7 +32,7 @@ class CustomWebsocket:
         if not self.websocket.client_state == WebSocketState.DISCONNECTED:
             await self.websocket.close()
 
-    def handle_json(self,data:DataStructure,func_source:object,only_allowed_functions:list[str]=[]):
+    async def handle_json(self,data:DataStructure,func_source:object,only_allowed_functions:list[str]=[]):
         if not validate_typed_dict(data,DataStructure):
             return {'error':'Invalid dictionary structure given.'}
         func_name = data['func_name']
@@ -42,11 +42,14 @@ class CustomWebsocket:
         if not callable(func) or func_name not in only_allowed_functions:
             return {'error':'Invalid function name given.'}
         try:
+            # print(call_params)
             result = func(*call_params.values())
+            if inspect.isawaitable(result):
+                result = await result
             return {'result':result}
         except TypeError:
             return {'error':f'Either the type, the order or the amount of parameters doesn\'t match the ones the function takes. Recived: {list(call_params.values())} '
-            f'Expected: {list(inspect.signature(func).parameters.values())}'}
+            f'Expected: {list(inspect.signature(func).parameters.values())}'} 
 
     def handle_multiple_json(self,datas:list[DataStructure],func_source:object,only_allowed_functions:list[str]=[]):
         result = self.handle_json(datas[0],func_source,only_allowed_functions)
@@ -55,26 +58,31 @@ class CustomWebsocket:
         return {'result':result}
 
 
-    def handle_json_with_collection(self,data:DataWithCollectionStructure,func_source:Db_Manager,only_allowed_functions:list[str]=[]):
+    async def handle_json_with_collection(self,data:DataWithCollectionStructure,func_source:Db_Manager,only_allowed_functions:list[str]=[]):
         if 'collection_name' not in data.keys():
             return {'error':'Invalid dictionary structure given.'}
         collection = func_source.get_collection(data['collection_name'])
         data.pop('collection_name')
-        return self.handle_json(data,collection,only_allowed_functions)
+        return await self.handle_json(data,collection,only_allowed_functions)
 
-    def handle_multiple_json_with_collection(self,datas:list[DataWithCollectionStructure],func_source:Db_Manager,only_allowed_functions:list[str]=[]):
+    async def handle_multiple_json_with_collection(self,datas:list[DataWithCollectionStructure],func_source:Db_Manager,only_allowed_functions:list[str]=[]):
         if 'collection_name' not in datas[0].keys():
             return {'error':'Invalid dictionary structure given.'}
         collection = func_source.get_collection(datas[0]['collection_name'])
         result = collection
         for data in datas:
             if 'collection_name' in data.keys():
-                data.pop('collection_name')                
-            data = self.handle_json(data=data,func_source=result,only_allowed_functions=only_allowed_functions)
+                data.pop('collection_name') 
+            if data['params']:
+                print(data)
+                # print(list(collection.find({})))
+                # print(collection.count_documents(*list(data['params'].values())[0]))
+                print(collection.find(*data['params'].values()).to_list())         # pyright: ignore[reportArgumentType]
+            data = await self.handle_json(data=data,func_source=result,only_allowed_functions=only_allowed_functions)
             result = data.get('result')
             if result is None:
-                return data['error']
-        return result
+                return {'result':data['error']}
+        return {'result':result}
             
 
 def validate_typed_dict(data,typed_dict:Type[TypedDict]):#Type[x] means a subclass of x.#type:ignore
