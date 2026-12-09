@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="Styles/inhalt.css">
     <link rel="stylesheet" href="Styles/basis.css">
     <link rel="stylesheet" href="Styles/rechner.css">
-    <link rel="stylesheet" href="Styles/style.css">
     <script type="module" src="src/Komponente/rechner.js"></script>
 </head>
 <body>
@@ -33,7 +32,7 @@
                 <p>Wie viel wären die Baukosten von 1882 heute wert?</p>
                 <div>
                         <label for="inflation_amount">Betrag in CHF (1882)</label>
-                        <input type="number" id="inflation_amount" name="inflations_amount" placeholder="z.B. 227000000" min="0">
+                        <input type="number" id="inflation_amount" name="inflation_amount" placeholder="z.B. 227000000" min="0">
                 </div>
                 <button type="button" id="inflation_button">Berechnen</button>
                 <output id="inflation_result" hidden></output>
@@ -42,20 +41,20 @@
                 <h2>Zeitersparnis-Rechner</h2>
                 <p>Wie viel Zeit spart der Basistunnel 2016 gegenüber dem Tunnel von 1882?</p>
                 <div>
-                        <label for="fahrten-pro-jahr">Fahrten pro Jahr</label>
-                        <input type="number" id="fahrten-pro-jahr" name="fahrten-pro-jahr" placeholder="z.B. 10" min="1">
+                        <label for="trips_per_year">Fahrten pro Jahr</label>
+                        <input type="number" id="trips_per_year" name="trips_per_year" placeholder="z.B. 10" min="1">
                 </div>
-                <button type="button" id="zeit-btn">Berechnen</button>
-                <output id="zeit-result" hidden></output>
+                <button type="button" id="time_button">Berechnen</button>
+                <output id="time_result" hidden></output>
         </section>
         <section>
                 <h2>CO2-Rechner</h2>
                 <p>Wie viel CO2 spart ein Zug gegenüber einem LKW auf der Gotthardstrecke?</p>
                 <div>
-                        <label for="tonnen">Frachtmenge in Tonnen</label>
-                        <input type="number" id="tonnen" name="tonnen" placeholder="z.B. 500" min="1">
+                        <label for="tons">Frachtmenge in Tonnen</label>
+                        <input type="number" id="tons" name="tons" placeholder="z.B. 500" min="1">
                 </div>
-                <button type="button" id="co2-btn">Berechnen</button>
+                <button type="button" id="co2_button">Berechnen</button>
                 <output id="co2-result" hidden></output>
         </section>
 </main>

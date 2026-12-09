@@ -80,28 +80,115 @@ section > div > a:hover {
 }
 
 /* ===== Zeitstrahl ===== */
-.timeline,
-.inside_timeline {
-    flex: 1 1 100px;
+#timeline-root section > div {
+    flex-wrap: nowrap;
+    gap: 0;
+    overflow-x: auto;
+    padding: 4px 0 12px;
+}
+
+#timeline-root .timeline,
+#timeline-root .inside_timeline {
+    flex: 1 0 110px;
+    position: relative;
+    padding: 36px 8px 0;
+    border: none;
+    border-radius: 0;
     text-align: center;
     cursor: pointer;
-    border-top: 4px solid var(--gruen);
 }
 
-.timeline h2,
-.inside_timeline h2 {
+#timeline-root .timeline::before,
+#timeline-root .inside_timeline::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--gruen);
+}
+
+#timeline-root a:first-child::before {
+    left: 50%;
+}
+
+#timeline-root a:last-child::before {
+    right: 50%;
+}
+
+#timeline-root .timeline::after,
+#timeline-root .inside_timeline::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    box-sizing: border-box;
+    border: 2px solid var(--gruen);
+    border-radius: 50%;
+    background-color: var(--weiss);
+}
+
+#timeline-root .timeline h2,
+#timeline-root .inside_timeline h2 {
     margin: 0;
-    font-size: 22px;
+    font-size: 20px;
 }
 
-.inside_timeline {
-    border-top-color: var(--primary);
+#timeline-root .timeline p,
+#timeline-root .inside_timeline p {
+    margin: 6px 0 0;
+    font-size: 14px;
 }
 
-.inside_timeline h2 {
+#timeline-root .timeline:hover h2 {
     color: var(--primary);
 }
 
+#timeline-root .timeline:hover::after {
+    border-color: var(--primary);
+}
+
+#timeline-root .inside_timeline::after {
+    border-color: var(--primary);
+    background-color: var(--primary);
+    transform: translateX(-50%) scale(1.25);
+}
+
+#timeline-root .inside_timeline h2 {
+    color: var(--primary);
+}
+
+#timeline-root .inside_timeline p {
+    font-weight: 600;
+}
+
+#timeline-root section + section {
+    max-width: 800px;
+    margin-top: 32px;
+    padding: 24px;
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+    background-color: #f2f5f3;
+}
+
+#timeline-root .chapter_title {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+#timeline-root .chapter_info {
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+#timeline-root h2 {
+    font-family: Inter, Arial, sans-serif;
+}
 /* ===== Textseiten ===== */
 .info_section {
     max-width: 800px;
