@@ -120,7 +120,7 @@ section > div > a:hover {
 .chapters .chapter_info {
     position: relative;
     z-index: 1;
-    color: var(--text);
+    color: var(--weiss);
 }
 
 /* ===== Zeitstrahl ===== */
