@@ -82,7 +82,6 @@ section > div > a:hover {
 .chapters {
     display:grid;
     grid-template-columns: repeat(2, 1fr);
-    /* gap: 24px; */
 }
 
 .chapters > a {
@@ -115,6 +114,7 @@ section > div > a:hover {
     left: 0;
     bottom: 0;
     right: 0;
+    background: linear-gradient(to top, rgba(5, 25, 35, 0.85), transparent);
 }
 .chapters .chapter_title,
 .chapters .chapter_info {
