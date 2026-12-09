@@ -1,16 +1,23 @@
 /*Startseite: Titelbild und Einleitung*/
-main > div img {
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 32px 0 56px;
+}
+
+.hero img {
     display: block;
     width: 100%;
     border-radius: 4px;
 }
 
-main > div + section p {
+.hero p {
     font-size: 18px;
-    max-width: 700px;
 }
 
-main > div + section a {
+.hero a {
     display: inline-block;
     margin: 8px 12px 0 0;
     padding: 12px 20px;
@@ -22,11 +29,18 @@ main > div + section a {
     font-weight: 600;
 }
 
-main > div + section a + a {
+.hero a + a {
     background-color: var(--weiss);
     color: var(--primary);
 }
 
+/* weisser Streifen über die ganze Breite */
+.facts {
+    padding: 8px 0 48px;
+    background-color: var(--weiss);
+    box-shadow: 0 0 0 100vmax var(--weiss);
+    clip-path: inset(0 -100vmax);
+}
 /* ===== Kacheln: Eckdaten, Kapitel, Zeitstrahl ===== */
 section > div {
     display: flex;
@@ -116,6 +130,7 @@ section > div > a:hover {
     right: 0;
     background: linear-gradient(to top, rgba(5, 25, 35, 0.85), transparent);
 }
+
 .chapters .chapter_title,
 .chapters .chapter_info {
     position: relative;
@@ -304,5 +319,10 @@ td:first-child {
     section > div > div,
     section > div > a {
         flex-basis: 100%;
+    }
+
+    .hero,
+    .chapters {
+        grid-template-columns: 1fr;
     }
 }
