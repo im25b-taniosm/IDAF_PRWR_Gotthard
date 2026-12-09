@@ -35,12 +35,19 @@
 }
 
 /* weisser Streifen über die ganze Breite */
+.intro,
 .facts {
     padding: 8px 0 48px;
     background-color: var(--weiss);
     box-shadow: 0 0 0 100vmax var(--weiss);
     clip-path: inset(0 -100vmax);
 }
+
+.intro {
+    margin-top: -32px;
+    padding: 32px 0 24px;
+}
+
 /* ===== Kacheln: Eckdaten, Kapitel, Zeitstrahl ===== */
 section > div {
     display: flex;
@@ -213,7 +220,7 @@ section > div > a:hover {
 
 #timeline-root .inside_timeline::after {
     border-color: var(--primary);
-    background-color: var(--primary);
+    background-color: var(--weiss);
     transform: translateX(-50%) scale(1.25);
 }
 
