@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap');
 :root {
     --text: #051923;
-    --primary: #006494;
+    --primary: #D0222E;
     --weiss: #ffffff;
     --beschriftung: #A0B2A6;
     --gruen: #8DAA91;
@@ -17,7 +17,7 @@ body {
     margin: 0;
     font-family: Inter, Arial, sans-serif;
     color: var(--text);
-    background-color: var(--weiss);
+    background-color: var(--hell);
     line-height: 1.5;
 }
 
@@ -43,6 +43,7 @@ main img {
 /*Kopfbereich und Navigation*/
 header {
     border-bottom: 1px solid var(--gruen);
+    background-color: var(--weiss);
 }
 
 header nav {
@@ -58,6 +59,11 @@ header nav {
 header nav h4 {
     margin: 0 auto 0 0;
     font-size: 20px;
+}
+
+header nav h4 a {
+    color: inherit;
+    text-decoration: none;
 }
 
 .menu,
@@ -84,12 +90,12 @@ main {
     padding: 32px 24px;
 }
 
-main > nav {
+main nav {
     font-size: 14px;
     margin-bottom: 16px;
 }
 
-main > nav a {
+main nav a {
     text-decoration: none;
 }
 

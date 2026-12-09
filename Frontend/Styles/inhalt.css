@@ -1,16 +1,23 @@
 /*Startseite: Titelbild und Einleitung*/
-main > div img {
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 32px 0 56px;
+}
+
+.hero img {
     display: block;
     width: 100%;
     border-radius: 4px;
 }
 
-main > div + section p {
+.hero p {
     font-size: 18px;
-    max-width: 700px;
 }
 
-main > div + section a {
+.hero a {
     display: inline-block;
     margin: 8px 12px 0 0;
     padding: 12px 20px;
@@ -22,9 +29,23 @@ main > div + section a {
     font-weight: 600;
 }
 
-main > div + section a + a {
+.hero a + a {
     background-color: var(--weiss);
     color: var(--primary);
+}
+
+/* weisser Streifen über die ganze Breite */
+.intro,
+.facts {
+    padding: 8px 0 48px;
+    background-color: var(--weiss);
+    box-shadow: 0 0 0 100vmax var(--weiss);
+    clip-path: inset(0 -100vmax);
+}
+
+.intro {
+    margin-top: -32px;
+    padding: 32px 0 24px;
 }
 
 /* ===== Kacheln: Eckdaten, Kapitel, Zeitstrahl ===== */
@@ -46,6 +67,11 @@ section > div > a {
 
 section > div > a:hover {
     border-color: var(--primary);
+}
+
+.facts > div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
 }
 
 .data_title {
@@ -82,7 +108,6 @@ section > div > a:hover {
 .chapters {
     display:grid;
     grid-template-columns: repeat(2, 1fr);
-    /* gap: 24px; */
 }
 
 .chapters > a {
@@ -115,12 +140,14 @@ section > div > a:hover {
     left: 0;
     bottom: 0;
     right: 0;
+    background: linear-gradient(to top, rgba(5, 25, 35, 0.85), transparent);
 }
+
 .chapters .chapter_title,
 .chapters .chapter_info {
     position: relative;
     z-index: 1;
-    color: var(--text);
+    color: var(--weiss);
 }
 
 /* ===== Zeitstrahl ===== */
@@ -216,8 +243,7 @@ section > div > a:hover {
     padding: 24px;
     border-left: 4px solid var(--primary);
     border-radius: 4px;
-    background-color: #f2f5f3;
-}
+    background-color: var(--weiss);}
 
 #timeline-root .chapter_title {
     margin: 0 0 8px;
@@ -239,7 +265,16 @@ section > div > a:hover {
 }
 
 figure {
+    flex: 1 1 300px;
     margin: 24px 0;
+}
+
+figure img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 8px;
 }
 
 figcaption {
@@ -279,7 +314,7 @@ td {
 }
 
 th {
-    background-color: var(--primary);
+    background-color: #b91c1c;
     color: var(--weiss);
     font-weight: 600;
 }
@@ -299,10 +334,25 @@ td:first-child {
     font-weight: 600;
 }
 
+ol li {
+    margin-bottom: 12px;
+}
+
 /*Handy (schmaler als 700px)*/
 @media (max-width: 700px) {
     section > div > div,
     section > div > a {
         flex-basis: 100%;
+    }
+
+    .hero,
+    .chapters,
+    .facts > div {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
     }
 }
