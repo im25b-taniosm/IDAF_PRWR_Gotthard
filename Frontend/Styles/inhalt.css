@@ -309,7 +309,7 @@ td {
 }
 
 th {
-    background-color: var(--primary);
+    background-color: #b91c1c;
     color: var(--weiss);
     font-weight: 600;
 }
