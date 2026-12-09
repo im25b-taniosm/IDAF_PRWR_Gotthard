@@ -26,11 +26,17 @@ document.getElementById("time_button").addEventListener("click", () => {
         const totalMinutes = trips * minutesSavedPerTrip
         const hours = Math.floor(totalMinutes / 60)
         const minutes = totalMinutes % 60
-        if (hours > 0) {
-            output.textContent = `Bei ${trips} Fahrten pro Jahr sparst du mit dem Basistunnel ${hours} Stunden und ${minutes} Minuten.`
+        const tripsText = trips === 1 ? "1 Fahrt" : `${trips} Fahrten`
+        const hoursText = hours === 1 ? "1 Stunde" : `${hours} Stunden`
+        let timeText
+        if (hours > 0 && minutes > 0) {
+            timeText = `${hoursText} und ${minutes} Minuten`
+        } else if (hours > 0) {
+            timeText = hoursText
         } else {
-            output.textContent = `Bei ${trips} Fahrten pro Jahr sparst du mit dem Basistunnel ${minutes} Minuten.`
+            timeText = `${minutes} Minuten`
         }
+        output.textContent = `Bei ${tripsText} pro Jahr sparst du mit dem Basistunnel ${timeText}.`
     }
     output.hidden = false
 })

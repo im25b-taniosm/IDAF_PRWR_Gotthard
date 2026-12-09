@@ -220,7 +220,7 @@ section > div > a:hover {
 
 #timeline-root .inside_timeline::after {
     border-color: var(--primary);
-    background-color: var(--weiss);
+    background-color: var(--primary);
     transform: translateX(-50%) scale(1.25);
 }
 
@@ -238,8 +238,7 @@ section > div > a:hover {
     padding: 24px;
     border-left: 4px solid var(--primary);
     border-radius: 4px;
-    background-color: #f2f5f3;
-}
+    background-color: var(--weiss);}
 
 #timeline-root .chapter_title {
     margin: 0 0 8px;
@@ -261,7 +260,16 @@ section > div > a:hover {
 }
 
 figure {
+    flex: 1 1 300px;
     margin: 24px 0;
+}
+
+figure img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 8px;
 }
 
 figcaption {
@@ -331,5 +339,10 @@ td:first-child {
     .hero,
     .chapters {
         grid-template-columns: 1fr;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
     }
 }
