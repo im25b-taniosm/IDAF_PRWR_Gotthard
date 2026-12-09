@@ -9,7 +9,7 @@ from pymongo.cursor import Cursor
 import uvicorn
 conn = pymongo.MongoClient('mongodb://localhost:27017/')
 app = FastAPI()
-db_manager = Db_Manager('PrWR_Geschichtsdaten')
+db_manager = Db_Manager('PrWR_Geschichtsdaten',port='27017',host='localhost')
 
 
 @app.websocket('/MongoDB')

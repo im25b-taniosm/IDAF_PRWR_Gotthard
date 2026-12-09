@@ -10,6 +10,7 @@ import { WebSocketConnection } from "./api.js";
 export async function HistorischeDatenHolen(ws,tab,section,ids,additional_funcs) {
     let real_id = null
     let counter = 0
+    let wanted_field=''
     for (const id of [...ids].reverse()){
         counter+=1
         if (real_id === null) {
@@ -24,16 +25,31 @@ export async function HistorischeDatenHolen(ws,tab,section,ids,additional_funcs)
     let query = {
             // `${tab}#${section}#${id}`,
             'func_name':'find',
-            'collection_name':'PrWR_Geschichtsdaten',
+            'collection_name':'tabs',
             'params':{'filter':{'tab':tab,'sections':{'$elemMatch':{
                 'section':section,
                 ...real_id //this is to actually use the value and else it is considered as a name               
-            }}}}
+            }}},
+            'limiter':{'_id':0,    
+        'sections': {
+            '$elemMatch': {
+                'section': section,
+                'fields': {
+                    '$elemMatch': {
+                        'id': 'title'
+                    }
+                }
+                }
+            }
         }
+            
+    }  }
+        
+        
     if ( additional_funcs.length > 0 ) {
         query = [query,...additional_funcs]
     }
     const data = WebSocketConnection.parse_json_response(
-        await ws.fetch_db_data(query))
-    return data
+        await ws.fetch_db_data(query));
+    return data[0]['sections'][0]['fields'][0]['text'];
 };

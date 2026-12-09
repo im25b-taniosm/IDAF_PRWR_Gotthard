@@ -72,14 +72,17 @@ class CustomWebsocket:
         result = collection
         for data in datas:
             if 'collection_name' in data.keys():
-                data.pop('collection_name')        
-            print(collection.count_documents(query))
-            print(list(collection.find(query)))        
+                data.pop('collection_name') 
+            if data['params']:
+                print(data)
+                # print(list(collection.find({})))
+                # print(collection.count_documents(*list(data['params'].values())[0]))
+                print(collection.find(*data['params'].values()).to_list())         # pyright: ignore[reportArgumentType]
             data = await self.handle_json(data=data,func_source=result,only_allowed_functions=only_allowed_functions)
             result = data.get('result')
             if result is None:
-                return data['error']
-        return result
+                return {'result':data['error']}
+        return {'result':result}
             
 
 def validate_typed_dict(data,typed_dict:Type[TypedDict]):#Type[x] means a subclass of x.#type:ignore

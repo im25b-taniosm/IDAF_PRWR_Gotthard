@@ -8,7 +8,7 @@ async function set_up(){
         const ids = JSON.parse(element.getAttribute("ids"));
         const additional_funcs = [...JSON.parse(element.getAttribute("additional_funcs") ?? "[]"), {'func_name':'to_list','params':{}}];
         const data = await HistorischeDatenHolen(ws,tab,section,ids,additional_funcs);
-        element.replaceWith(document.createTextNode(data));
+        element.replaceWith(document.createTextNode(String(data)));
     });
 
     Array.from(document.getElementsByTagName('rawhistorischedaten')).forEach(async element => {
