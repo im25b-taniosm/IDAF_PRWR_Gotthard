@@ -61,6 +61,11 @@ header nav h4 {
     font-size: 20px;
 }
 
+header nav h4 a {
+    color: inherit;
+    text-decoration: none;
+}
+
 .menu,
 .inside_menu {
     color: var(--text);
