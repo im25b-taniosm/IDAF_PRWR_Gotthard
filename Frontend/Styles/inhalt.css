@@ -329,6 +329,10 @@ td:first-child {
     font-weight: 600;
 }
 
+ol li {
+    margin-bottom: 12px;
+}
+
 /*Handy (schmaler als 700px)*/
 @media (max-width: 700px) {
     section > div > div,
