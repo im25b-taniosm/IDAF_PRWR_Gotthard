@@ -69,6 +69,11 @@ section > div > a:hover {
     border-color: var(--primary);
 }
 
+.facts > div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
 .data_title {
     margin: 0;
     font-size: 14px;
@@ -341,7 +346,8 @@ ol li {
     }
 
     .hero,
-    .chapters {
+    .chapters,
+    .facts > div {
         grid-template-columns: 1fr;
     }
 
