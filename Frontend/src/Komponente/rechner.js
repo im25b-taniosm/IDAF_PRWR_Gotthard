@@ -57,3 +57,12 @@ document.getElementById("co2_button").addEventListener("click", () => {
         output.textContent = `Für ${tons.toLocaleString('de-CH')} Tonnen über ${distance} km spart der Zug gegenüber dem LKW etwa ${savedKg.toLocaleString('de-CH')} kg CO₂.`    }
     output.hidden = false
 })
+
+// Mit Enter im Eingabefeld rechnen
+document.querySelectorAll("input").forEach(input => {
+    input.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            input.closest("section").querySelector("button").click()
+        }
+    })
+})
